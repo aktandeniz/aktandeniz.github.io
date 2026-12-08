@@ -124,3 +124,7 @@ html.contact-open{overflow:hidden;overscroll-behavior:none}
 @keyframes contact-backdrop-in{from{opacity:0}to{opacity:1}}
 @keyframes contact-backdrop-out{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.contact-overlay[open],.contact-overlay[open]::backdrop{animation:none}}
+
+/* v022: native keyboard-accessible social controls */
+button.contact-social{appearance:none;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;margin:0;width:100%;text-align:center}
+button.contact-social:hover{color:var(--gold)}
