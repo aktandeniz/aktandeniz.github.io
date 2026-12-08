@@ -1,4 +1,4 @@
-DENIZ AKTAN — DA_v018
+DENIZ AKTAN — DA_v019
 Six original About gallery regions, 8px photo gaps and 16px region gaps. Portrait, captioned recognition and diplomacy cards, and Engagements are preserved. Photos 53 and 56 recovered from supplied reference screenshot; photo 60 recovered from existing matching original photo. Slot 58 was filled in v008 using the supplied unobstructed screenshot. Engagements still has 44 missing photo slots.
 Expertise section and navigation links removed.
 Minimal Contact modal on both pages; four social links, background scroll lock, Escape / outside / close button dismissal.
@@ -24,3 +24,5 @@ Replaced eight Engagements images (182,183,184,185,186,190,192,205) with user-su
 EG02 updated with higher resolution user references (28,29,30,33,36,50); 31,32,34,35 retained as existing originals have higher resolution. Slot 56 corrected to its proper source photo from EG02 reference.
 
 32 Engagements photos replaced with verified source downloads; 181,201,206 intentionally blank, retaining position and size. 186 and 205 user-supplied photos retained.
+
+All three remaining blank tiles (181,201,206) filled with supplied higher-resolution photos.
