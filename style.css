@@ -16,3 +16,29 @@
 
 /* v004: invisible reserved image areas */
 .empty-photo-slot{display:block;width:100%;background:transparent;border:0}
+
+/* v005: original six-region mosaic */
+.mosaic-gallery{display:grid;gap:16px;margin-top:32px}
+.mosaic-region,.mosaic-stack{display:grid;gap:8px;align-content:start;min-width:0}
+.mosaic-row{display:grid;grid-template-columns:var(--tracks);gap:8px;align-items:stretch}
+.mosaic-photo{margin:0;min-width:0;display:flex;align-items:center;justify-content:center}
+.mosaic-photo img{display:block;width:100%;height:auto;max-width:100%;border-radius:0}
+.mosaic-photo.empty-photo-slot{width:100%}
+@media(max-width:480px){.mosaic-row{gap:8px}.mosaic-gallery{gap:16px}}
+
+/* v007 minimal contact overlay */
+.contact-trigger{appearance:none;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.contact-trigger:hover{color:var(--gold)}
+.contact-trigger:focus-visible,.contact-close:focus-visible,.contact-social:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.contact-overlay{position:fixed;inset:0;margin:auto;width:min(380px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 12px 40px #2222;overflow:auto}
+.contact-overlay::backdrop{background:rgba(25,27,26,.48)}
+.contact-panel{padding:24px}
+.contact-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.contact-heading h2{font:600 16px/1.4 system-ui,sans-serif;margin:0;letter-spacing:0}
+.contact-close{border:0;background:none;color:var(--muted);font:26px/1 system-ui,sans-serif;padding:4px 7px;cursor:pointer}
+.contact-socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.contact-social{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;line-height:1.4;padding:8px 0;white-space:nowrap}
+.contact-social svg{width:28px;height:28px}
+.contact-social:hover{color:var(--gold)}
+html.contact-open{overflow:hidden;overscroll-behavior:none}
+@media(max-width:360px){.contact-panel{padding:16px}.contact-social{font-size:11px}}

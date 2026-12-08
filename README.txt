@@ -1,5 +1,4 @@
-DENIZ AKTAN — DA_v004
-Extract directly into GitHub Pages repository root.
-About and Engagements use distinct original source image sequences. Downloaded photo bytes have not been resized or re-encoded. Unavailable photos are blank reserved slots. Their ratios are estimated from available photographs in the same source group or nearby source images; exact missing photo dimensions are not supplied. Refer to missing-images.csv. Responsive display preserves aspect ratio.
-Local photos: {'da': 58, 'eng': 162}
-Unavailable source positions: [('da', 53), ('da', 56), ('da', 58), ('da', 60), ('eng', 56), ('eng', 100), ('eng', 110), ('eng', 111), ('eng', 115), ('eng', 122), ('eng', 123), ('eng', 126), ('eng', 129), ('eng', 130), ('eng', 131), ('eng', 137), ('eng', 143), ('eng', 145), ('eng', 151), ('eng', 155), ('eng', 158), ('eng', 159), ('eng', 161), ('eng', 162), ('eng', 164), ('eng', 165), ('eng', 169), ('eng', 170), ('eng', 174), ('eng', 178), ('eng', 181), ('eng', 182), ('eng', 183), ('eng', 184), ('eng', 185), ('eng', 186), ('eng', 190), ('eng', 191), ('eng', 192), ('eng', 193), ('eng', 199), ('eng', 200), ('eng', 201), ('eng', 202), ('eng', 203), ('eng', 204), ('eng', 205), ('eng', 206)]
+DENIZ AKTAN — DA_v007
+Six original About gallery regions, 8px photo gaps and 16px region gaps. Portrait, captioned recognition and diplomacy cards, and Engagements are preserved. Photos 53 and 56 recovered from supplied reference screenshot; photo 60 recovered from existing matching original photo. Slot 58 remains blank because the screenshot navigation bar obscures it. Engagements still has 44 missing photo slots.
+Expertise section and navigation links removed.
+Minimal Contact modal on both pages; four social links, background scroll lock, Escape / outside / close button dismissal.
