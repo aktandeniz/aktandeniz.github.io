@@ -55,3 +55,6 @@ html.contact-open{overflow:hidden;overscroll-behavior:none}
 .mosaic-transition{height:48px;display:flex;align-items:center;font:400 7px/1.4 Georgia,serif;letter-spacing:1.5px;color:#c1aa7c}
 .mosaic-transition.left{justify-content:flex-start}
 .mosaic-transition.right{justify-content:flex-end}
+
+/* v011: justified captions on home page only */
+#recognition-grid article p,#diplomacy-grid article p{text-align:justify;text-align-last:start}
