@@ -112,3 +112,15 @@ html.contact-open{overflow:hidden;overscroll-behavior:none}
 .mosaic-row[data-grid-row="17"] > :nth-child(1){grid-column:span 3}
 .mosaic-row[data-grid-row="17"] > :nth-child(2){grid-column:span 6}
 .mosaic-row[data-grid-row="17"] > :nth-child(3){grid-column:span 3}
+
+/* v021: Contact overlay anchored below the menu trigger */
+.contact-overlay{inset:auto;margin:0;max-height:calc(100% - 16px)}
+.contact-overlay[open]{animation:contact-drop-in 300ms ease both;transform-origin:top right}
+.contact-overlay[open]::backdrop{animation:contact-backdrop-in 300ms ease both}
+.contact-overlay.contact-closing{animation:contact-drop-out 300ms ease both}
+.contact-overlay.contact-closing::backdrop{animation:contact-backdrop-out 300ms ease both}
+@keyframes contact-drop-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes contact-drop-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-10px)}}
+@keyframes contact-backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes contact-backdrop-out{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.contact-overlay[open],.contact-overlay[open]::backdrop{animation:none}}
