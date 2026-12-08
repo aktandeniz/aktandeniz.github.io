@@ -59,8 +59,5 @@
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeContact(); });
   window.addEventListener('resize', positionContact);
-  dialog.querySelectorAll('button.contact-social[data-url]').forEach(button => {
-    button.addEventListener('click', () => window.open(button.dataset.url, '_blank', 'noopener,noreferrer'));
-  });
   dialog.addEventListener('close', unlock);
 })();

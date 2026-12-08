@@ -128,3 +128,12 @@ html.contact-open{overflow:hidden;overscroll-behavior:none}
 /* v022: native keyboard-accessible social controls */
 button.contact-social{appearance:none;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;margin:0;width:100%;text-align:center}
 button.contact-social:hover{color:var(--gold)}
+
+/* v023: navigation controls and native social forms */
+nav button:not(.contact-trigger),button.brand{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+nav button:not(.contact-trigger):hover{color:var(--gold)}
+button.brand{display:block}
+button.button{appearance:none;border:0;font-family:inherit;line-height:inherit;cursor:pointer}
+nav button:focus-visible,button.brand:focus-visible,button.button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.contact-social-form{margin:0;min-width:0}
+.contact-social-form .contact-social{display:flex;width:100%}
