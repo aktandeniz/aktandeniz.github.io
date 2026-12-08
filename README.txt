@@ -1,4 +1,5 @@
-DENIZ AKTAN — DA_v002
-GitHub Pages: extract ZIP contents directly into the repository root.
-Commit and push with GitHub Desktop, then enable Pages from main / root.
-Local images: portrait, 3 recognition documents, 6 captioned diplomacy photographs and 209 additional gallery photographs. Source: original Google Sites About and Engagements sections.
+DENIZ AKTAN — DA_v004
+Extract directly into GitHub Pages repository root.
+About and Engagements use distinct original source image sequences. Downloaded photo bytes have not been resized or re-encoded. Unavailable photos are blank reserved slots. Their ratios are estimated from available photographs in the same source group or nearby source images; exact missing photo dimensions are not supplied. Refer to missing-images.csv. Responsive display preserves aspect ratio.
+Local photos: {'da': 58, 'eng': 162}
+Unavailable source positions: [('da', 53), ('da', 56), ('da', 58), ('da', 60), ('eng', 56), ('eng', 100), ('eng', 110), ('eng', 111), ('eng', 115), ('eng', 122), ('eng', 123), ('eng', 126), ('eng', 129), ('eng', 130), ('eng', 131), ('eng', 137), ('eng', 143), ('eng', 145), ('eng', 151), ('eng', 155), ('eng', 158), ('eng', 159), ('eng', 161), ('eng', 162), ('eng', 164), ('eng', 165), ('eng', 169), ('eng', 170), ('eng', 174), ('eng', 178), ('eng', 181), ('eng', 182), ('eng', 183), ('eng', 184), ('eng', 185), ('eng', 186), ('eng', 190), ('eng', 191), ('eng', 192), ('eng', 193), ('eng', 199), ('eng', 200), ('eng', 201), ('eng', 202), ('eng', 203), ('eng', 204), ('eng', 205), ('eng', 206)]
