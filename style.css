@@ -42,3 +42,10 @@
 .contact-social:hover{color:var(--gold)}
 html.contact-open{overflow:hidden;overscroll-behavior:none}
 @media(max-width:360px){.contact-panel{padding:16px}.contact-social{font-size:11px}}
+
+/* v008: align only the home-page mosaic; captioned cards and Engagements unchanged */
+.mosaic-row{aspect-ratio:var(--row-ratio);grid-template-rows:minmax(0,1fr);min-height:0}
+.mosaic-row>.mosaic-photo,.mosaic-row>.mosaic-stack{min-height:0;min-width:0;height:100%;overflow:hidden}
+.mosaic-stack{grid-auto-rows:minmax(0,1fr);align-content:stretch}
+.mosaic-stack>.mosaic-photo{min-height:0;height:100%;overflow:hidden}
+.mosaic-photo img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
