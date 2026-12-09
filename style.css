@@ -137,3 +137,4 @@ button.button{appearance:none;border:0;font-family:inherit;line-height:inherit;c
 nav button:focus-visible,button.brand:focus-visible,button.button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .contact-social-form{margin:0;min-width:0}
 .contact-social-form .contact-social{display:flex;width:100%}
+footer{align-items:center}footer .footer-logo{display:block;height:22px;width:auto}
