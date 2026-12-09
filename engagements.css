@@ -9,3 +9,27 @@
 .eg-transition{height:48px;display:flex;align-items:center;font:400 7px/1.4 Georgia,serif;letter-spacing:1.5px;color:#c1aa7c}
 .eg-transition.right{justify-content:flex-end}
 @media(max-width:480px){.eg-gallery{padding:8px}}
+
+/* v024: Engagements only - black background and accessible contrast. */
+body.engagements-page {
+  --paper:#000000;
+  --ink:#f5f5f5;
+  --muted:#c7c7c7;
+  --gold:#c1aa7c;
+  --line:#474747;
+  --cream:#000000;
+  background:#000000;
+  color:var(--ink);
+}
+.engagements-page .eg-gallery {background:#000000}
+.engagements-page .contact-overlay {background:#161616;color:var(--ink);border-color:var(--line)}
+.engagements-page .contact-overlay::backdrop {background:rgba(110,110,110,.25)}
+.engagements-page .back-to-top path {animation-name:eg-led-up;stroke:#219653}
+@keyframes eg-led-up {
+  0%,26% {stroke:#00ff66;filter:drop-shadow(0 0 2px #00ff66)}
+  34%,100% {stroke:#219653;filter:none}
+}
+.engagements-page .back-to-top:focus-visible {outline-color:#00b84a}
+@media(prefers-reduced-motion:reduce) {
+  .engagements-page .back-to-top path {animation:none;stroke:#00b84a}
+}
