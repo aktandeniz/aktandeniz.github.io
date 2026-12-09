@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aktandeniz.github.io/sitemap.xml
