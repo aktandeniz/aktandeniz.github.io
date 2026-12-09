@@ -138,3 +138,18 @@ nav button:focus-visible,button.brand:focus-visible,button.button:focus-visible{
 .contact-social-form{margin:0;min-width:0}
 .contact-social-form .contact-social{display:flex;width:100%}
 footer{align-items:center}footer .footer-logo{display:block;height:22px;width:auto}
+
+/* v027: top navigation design 2 */
+nav{gap:38px;flex-wrap:wrap;row-gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+nav button,nav button:not(.contact-trigger){position:relative;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;color:var(--muted)}
+nav button+button::before{content:"\00B7";position:absolute;left:-19px;transform:translateX(-50%);opacity:.45;pointer-events:none}
+nav button[aria-current="page"],nav button:hover,nav button:not(.contact-trigger):hover{color:var(--gold)}
+.engagements-page nav button,.engagements-page nav button:not(.contact-trigger){color:#a3a3a3}
+.engagements-page nav button[aria-current="page"],.engagements-page nav button:hover,.engagements-page nav button:not(.contact-trigger):hover{color:#c9a45c}
+nav button.contact-trigger{color:var(--muted)}
+nav button.contact-trigger:hover,nav button.contact-trigger[aria-current="page"]{color:var(--gold)}
+.engagements-page nav button.contact-trigger{color:#a3a3a3}
+.engagements-page nav button.contact-trigger:hover{color:#c9a45c}
+@media(max-width:800px){nav{gap:26px;font-size:11px;letter-spacing:.16em}nav button,nav button:not(.contact-trigger){letter-spacing:.16em;padding:9px 0}nav button+button::before{display:none}}
+@media(max-width:480px){nav{gap:16px;font-size:10.5px;letter-spacing:.1em}nav button,nav button:not(.contact-trigger){letter-spacing:.1em}}
+@media(max-width:800px){footer{align-items:flex-start}}

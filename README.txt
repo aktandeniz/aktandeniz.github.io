@@ -1,4 +1,4 @@
-DENIZ AKTAN — DA_v026
+DENIZ AKTAN — DA_v027
 Six original About gallery regions, 8px photo gaps and 16px region gaps. Portrait, captioned recognition and diplomacy cards, and Engagements are preserved. Photos 53 and 56 recovered from supplied reference screenshot; photo 60 recovered from existing matching original photo. Slot 58 was filled in v008 using the supplied unobstructed screenshot. Engagements still has 44 missing photo slots.
 Expertise section and navigation links removed.
 Minimal Contact modal on both pages; four social links, background scroll lock, Escape / outside / close button dismissal.
@@ -38,3 +38,5 @@ Navigation controls no longer use hover URL anchors; Contact buttons submit nati
 Footer: left text replaced with DENIZ AKTAN logo (assets/da-logo.svg, 22px high); right text replaced with © auto-year Deniz Aktan. All rights reserved. Nothing else changed.
 
 Removed Recognition button from top navigation on both pages; Recognition section on home page unchanged.
+
+Top navigation redesigned (uppercase, letter-spaced, dot separators, gold active item), mobile-adapted; footer logo now framed variants (da-logo-light.svg on home, da-logo-dark.svg on Engagements). Home About marked aria-current for active styling.
