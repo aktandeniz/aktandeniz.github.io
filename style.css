@@ -153,3 +153,9 @@ nav button.contact-trigger:hover,nav button.contact-trigger[aria-current="page"]
 @media(max-width:800px){nav{gap:26px;font-size:11px;letter-spacing:.16em}nav button,nav button:not(.contact-trigger){letter-spacing:.16em;padding:9px 0}nav button+button::before{display:none}}
 @media(max-width:480px){nav{gap:16px;font-size:10.5px;letter-spacing:.1em}nav button,nav button:not(.contact-trigger){letter-spacing:.1em}}
 @media(max-width:800px){footer{align-items:flex-start}}
+
+/* v034: compact footer on both pages; original logos and copyright preserved. */
+#diplomacy.section, body.engagements-page main.section {padding-bottom:4px}
+footer.wrap {padding:4px 0;gap:4px 12px;align-items:center;flex-direction:row;flex-wrap:wrap}
+footer.wrap .footer-logo {height:22px;width:auto;flex-shrink:0}
+@media(max-width:480px){footer.wrap {align-items:flex-start;gap:4px 12px}}
