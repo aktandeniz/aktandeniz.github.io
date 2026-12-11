@@ -186,7 +186,7 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
     transform:translateY(calc(50% + 1px + clamp(12.96px,1.512vw,19.44px)));
   }
 }
-</style></head><body>
+</style><style>/* v059: reach the actual photograph edge across its frame */ @media(min-width:1000px){#home > .intro-screen > .hero.wave-ready .wave-art{z-index:2}}</style></head><body>
 <header class="wrap"><span class="brand" role="img" aria-label="Deniz Aktan" style="display:block;cursor:default"><svg viewBox="0 0 160 64" preserveAspectRatio="none" width="112" aria-hidden="true"><path d="M8 36C-1 20 61 5 64 22S11 59 9 43C7 31 43 20 77 28M62 46 86 8 76 49M69 35 104 31M100 44 119 7 109 50M98 36 149 30" fill="none" stroke="#a8874b" stroke-width="2" stroke-linecap="round"/></svg></span><nav aria-label="Main navigation"><button type="button"  onclick="window.location.assign('#diplomacy')">Diplomacy</button><button type="button"  onclick="window.location.assign('engagements.html')">Engagements</button><button type="button" class="contact-trigger" aria-haspopup="dialog" aria-controls="contact-overlay">Contact</button></nav></header>
 <main id="home"><div class="intro-screen"><section class="hero wrap"><div><p class="eyebrow">International business executive</p><h1>Building global partnerships.<br><em>Creating lasting value.</em></h1></div><div class="hero-lead-row"><p class="lead" id="about">International trade, investment and strategic business development across<br class="lead-break"> Türkiye, Ukraine, the United States, Japan and Europe.</p><button type="button" class="bio-trigger led-story" aria-haspopup="dialog" aria-controls="bio-overlay"><span class="led-text">A career across borders.</span><span class="led-arrow" aria-hidden="true">↗</span></button></div><figure class="portrait"><img src="assets/da-001.png" width="1033" height="1511" alt="Deniz Aktan" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder" hidden><span>DA</span><small>Portrait to be added</small></div></figure><canvas class="wave-art" aria-hidden="true"></canvas><button class="wave-pause" type="button" aria-label="Pause neural animation" title="Pause neural animation">Ⅱ</button></section>
 
@@ -236,7 +236,7 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
  let seed=73;
  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
  const data=Array.from({length:4},()=>Array.from({length:65},()=>({x:rand(),y:rand(),phase:rand()*6.28,r:rand()*2+.5,z:rand()})))[2];
- let exclusions=[];
+ let exclusions=[],anchors=null;
  function draw(){
   const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
   if(!g||w<1||h<1)return;
@@ -258,6 +258,19 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
    }
    dot(a.x,a.y,a.r,.5);
   }
+  // Connect the existing network directly to the actual signature stroke and photo edge.
+  if(anchors){
+   function connect(a,b,k){
+    const mid=(a.x+b.x)/2;
+    g.strokeStyle='rgba(45,45,45,.30)';g.lineWidth=.65;
+    g.beginPath();g.moveTo(a.x,a.y);g.bezierCurveTo(mid,a.y,mid,b.y,b.x,b.y);g.stroke();
+    const f=(time*.3+k*.07)%1,u=1-f;
+    dot(u*u*u*a.x+3*u*u*f*mid+3*u*f*f*mid+f*f*f*b.x,u*u*u*a.y+3*u*u*f*a.y+3*u*f*f*b.y+f*f*f*b.y,1.3,.8);
+   }
+   const nearest=(p)=>[...pts].sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,7);
+   nearest(anchors.left).forEach((p,i)=>connect(anchors.left,p,i+1));
+   nearest(anchors.right).forEach((p,i)=>connect(p,{x:anchors.right.x,y:anchors.right.y+i*8},i+1));
+  }
   // Keep lettering unobstructed, without changing its position or dimensions.
   for(const r of exclusions)g.clearRect(r.x,r.y,r.w,r.h);
  }
@@ -266,8 +279,11 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
  function size(){
   const h=hero.getBoundingClientRect(),c=copy.getBoundingClientRect(),e=eyebrow.getBoundingClientRect(),l=lead.getBoundingClientRect();
   const signature=document.querySelector('body > header.wrap .brand svg'),sig=signature?signature.getBoundingClientRect():null;
-  const left=Math.max(0,sig&&sig.bottom>h.top?sig.right-h.left+5:0);
-  const width=Math.floor(c.width-left);
+  const stroke=signature&&signature.querySelector('path'),matrix=stroke&&stroke.getScreenCTM();
+  const tip=matrix?new DOMPoint(149,30).matrixTransform(matrix):null;
+  const portrait=hero.querySelector('.portrait img'),photo=portrait&&portrait.getBoundingClientRect();
+  const left=Math.max(0,tip?tip.x-h.left-1:0);
+  const width=Math.ceil((photo?photo.left-h.left:c.width)-left)+1;
   const base=Math.max(0,e.top-h.top-4);
   let maxHeight=Math.max(base,l.top-h.top-4);
   const obstacles=[...rects(eyebrow),...rects(heading)];
@@ -278,13 +294,14 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
     const extent=Math.max(.01,(envelope[i]-21)/317);
     for(const r of obstacles)if(xr>r.left-4&&xl<r.right+4)maxHeight=Math.min(maxHeight,Math.max(0,r.top-h.top-5)/extent);
   }
-  const availableHeight=Math.floor(Math.max(base, maxHeight));
+  const availableHeight=Math.ceil(Math.max(base,maxHeight,tip?tip.y-h.top+3:0));
   ready=innerWidth>=1000&&availableHeight>=22&&width>=100;
   hero.classList.toggle('wave-ready',ready);
   if(!ready){stop();return}
   hero.style.setProperty('--wave-left',left+'px');
   hero.style.setProperty('--wave-width',width+'px');
   hero.style.setProperty('--wave-height',availableHeight+'px');
+  anchors=tip&&photo?{left:{x:tip.x-x0,y:Math.max(1,tip.y-h.top)},right:{x:photo.left-x0,y:Math.max(2,Math.min(availableHeight-50,Math.max(photo.top-h.top+8,availableHeight*.35)))}}:null;
   exclusions=obstacles.map(r=>({x:r.left-x0-4,y:r.top-h.top-4,w:r.width+8,h:r.height+8}));
   draw();start();
  }
