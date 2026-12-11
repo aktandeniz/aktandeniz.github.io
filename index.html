@@ -188,7 +188,7 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
 }
 </style></head><body>
 <header class="wrap"><span class="brand" role="img" aria-label="Deniz Aktan" style="display:block;cursor:default"><svg viewBox="0 0 160 64" preserveAspectRatio="none" width="112" aria-hidden="true"><path d="M8 36C-1 20 61 5 64 22S11 59 9 43C7 31 43 20 77 28M62 46 86 8 76 49M69 35 104 31M100 44 119 7 109 50M98 36 149 30" fill="none" stroke="#a8874b" stroke-width="2" stroke-linecap="round"/></svg></span><nav aria-label="Main navigation"><button type="button"  onclick="window.location.assign('#diplomacy')">Diplomacy</button><button type="button"  onclick="window.location.assign('engagements.html')">Engagements</button><button type="button" class="contact-trigger" aria-haspopup="dialog" aria-controls="contact-overlay">Contact</button></nav></header>
-<main id="home"><div class="intro-screen"><section class="hero wrap"><div><p class="eyebrow">International business executive</p><h1>Building global partnerships.<br><em>Creating lasting value.</em></h1></div><div class="hero-lead-row"><p class="lead" id="about">International trade, investment and strategic business development across<br class="lead-break"> Türkiye, Ukraine, the United States, Japan and Europe.</p><button type="button" class="bio-trigger led-story" aria-haspopup="dialog" aria-controls="bio-overlay"><span class="led-text">A career across borders.</span><span class="led-arrow" aria-hidden="true">↗</span></button></div><figure class="portrait"><img src="assets/da-001.png" width="1033" height="1511" alt="Deniz Aktan" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder" hidden><span>DA</span><small>Portrait to be added</small></div></figure><svg class="wave-art" viewBox="203 21 999 317" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="da-wave-fade"><stop offset="0" stop-color="#555" stop-opacity="0"/><stop offset=".22" stop-color="#555" stop-opacity=".4"/><stop offset=".66" stop-color="#555" stop-opacity=".55"/><stop offset="1" stop-color="#555" stop-opacity=".03"/></linearGradient></defs><g stroke="url(#da-wave-fade)" stroke-width=".6" fill="none"></g></svg><button class="wave-pause" type="button" aria-label="Pause wave animation" title="Pause wave animation">Ⅱ</button></section>
+<main id="home"><div class="intro-screen"><section class="hero wrap"><div><p class="eyebrow">International business executive</p><h1>Building global partnerships.<br><em>Creating lasting value.</em></h1></div><div class="hero-lead-row"><p class="lead" id="about">International trade, investment and strategic business development across<br class="lead-break"> Türkiye, Ukraine, the United States, Japan and Europe.</p><button type="button" class="bio-trigger led-story" aria-haspopup="dialog" aria-controls="bio-overlay"><span class="led-text">A career across borders.</span><span class="led-arrow" aria-hidden="true">↗</span></button></div><figure class="portrait"><img src="assets/da-001.png" width="1033" height="1511" alt="Deniz Aktan" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder" hidden><span>DA</span><small>Portrait to be added</small></div></figure><canvas class="wave-art" aria-hidden="true"></canvas><button class="wave-pause" type="button" aria-label="Pause neural animation" title="Pause neural animation">Ⅱ</button></section>
 
 
 <section id="recognition" class="section"><div class="wrap"><p class="eyebrow">Recognition</p><h2>State & International Recognition</h2><div class="grid" id="recognition-grid"><article class="recognition-card"><div class="recognition-image"><img class="photo" src="assets/da-002.jpg" alt="Official presidential decree granting Ukrainian citizenship, signed by President Viktor Yushchenko, representing formal recognition at the highest state level." width="565" height="664" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="unavailable" hidden>Original photograph 2 temporarily unavailable</span></div><div class="recognition-card-footer"><h3>Presidential Decree</h3><button type="button" class="recognition-trigger" data-document="0" aria-label="Open Presidential Decree" aria-haspopup="dialog" aria-controls="recognition-overlay">↗</button></div></article><article class="recognition-card"><div class="recognition-image"><img class="photo" src="assets/da-003.jpg" alt="State-recognized distinction awarded for contributions to Ukraine’s foreign economic development and professional leadership in international industrial trade." width="563" height="663" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="unavailable" hidden>Original photograph 3 temporarily unavailable</span></div><div class="recognition-card-footer"><h3>State Distinction</h3><button type="button" class="recognition-trigger" data-document="1" aria-label="Open State Distinction" aria-haspopup="dialog" aria-controls="recognition-overlay">↗</button></div></article><article class="recognition-card"><div class="recognition-image"><img class="photo" src="assets/da-004.jpg" alt="Official acknowledgment from the Ambassador of Hungary for contributions to bilateral trade relations and international economic cooperation." width="563" height="663" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="unavailable" hidden>Original photograph 4 temporarily unavailable</span></div><div class="recognition-card-footer"><h3>Diplomatic Recognition</h3><button type="button" class="recognition-trigger" data-document="2" aria-label="Open Diplomatic Recognition" aria-haspopup="dialog" aria-controls="recognition-overlay">↗</button></div></article></div></div></section>
@@ -230,10 +230,37 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
 })();
 </script><script>
 (function(){
- const hero=document.querySelector('#home > .intro-screen > .hero'),svg=hero.querySelector('.wave-art'),group=svg.querySelector('g'),button=hero.querySelector('.wave-pause'),copy=hero.firstElementChild,eyebrow=copy.querySelector('.eyebrow'),heading=copy.querySelector('h1'),lead=hero.querySelector('.hero-lead-row');
+ const hero=document.querySelector('#home > .intro-screen > .hero'),canvas=hero.querySelector('.wave-art'),g=canvas.getContext('2d'),button=hero.querySelector('.wave-pause'),copy=hero.firstElementChild,eyebrow=copy.querySelector('.eyebrow'),heading=copy.querySelector('h1'),lead=hero.querySelector('.hero-lead-row');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');let playing=!reduce.matches,visible=true,ready=false,t=0,last=null,raf=0;
- const paths=Array.from({length:34},()=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');group.append(p);return p});
- function draw(){let phase=t*.65;for(let i=0;i<paths.length;i++){let q=(i-16.5)/16.5,a=Math.sin(phase+q*.8)*14,b=Math.cos(phase+q)*17,y=82+q*36,right=205+q*116;paths[i].setAttribute('d','M 205 '+y+' C 340 '+(35+q*62+a)+', 425 '+(145-q*22+b)+', 565 '+(109+q*28)+' S 745 '+(32-q*55+a)+', 865 '+(145+q*31+b)+' C 995 '+(170-q*56+b)+', 1040 '+(right+q*66+a)+', 1200 '+right)}}
+ // v058: approved Neural Flow (03), using the existing animation bounds.
+ let seed=73;
+ function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+ const data=Array.from({length:4},()=>Array.from({length:65},()=>({x:rand(),y:rand(),phase:rand()*6.28,r:rand()*2+.5,z:rand()})))[2];
+ let exclusions=[];
+ function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(!g||w<1||h<1)return;
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  const scale=h/120,time=t*1.5;
+  const pts=data.map(n=>({x:12+n.x*(w-24)+Math.sin(time*.6+n.phase)*3,y:h/2+(Math.sin(n.x*9+time*.45)*23+(n.y-.5)*56)*scale,r:n.r}));
+  function dot(x,y,r,a){g.fillStyle='rgba(38,38,38,'+a+')';g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+  const limit=Math.min(100,w*.19);
+  for(let i=0;i<pts.length;i++){
+   const a=pts[i];
+   for(let j=i+1;j<pts.length;j++){
+    const b=pts[j],dist=Math.hypot(a.x-b.x,a.y-b.y);
+    if(dist>limit)continue;
+    const mid=(a.x+b.x)/2;
+    g.strokeStyle='rgba(45,45,45,'+((1-dist/limit)*.42)+')';g.lineWidth=.65;
+    g.beginPath();g.moveTo(a.x,a.y);g.bezierCurveTo(mid,a.y,mid,b.y,b.x,b.y);g.stroke();
+    if((i*11+j)%17===0){const f=(time*.27+(i+j)*.1)%1,u=1-f;dot(u*u*u*a.x+3*u*u*f*mid+3*u*f*f*mid+f*f*f*b.x,u*u*u*a.y+3*u*u*f*a.y+3*u*f*f*b.y+f*f*f*b.y,1.4,.8)}
+   }
+   dot(a.x,a.y,a.r,.5);
+  }
+  // Keep lettering unobstructed, without changing its position or dimensions.
+  for(const r of exclusions)g.clearRect(r.x,r.y,r.w,r.h);
+ }
  const envelope=[122.0,122.0,121.6,121.07,120.63,120.39,120.11,119.94,120.13,120.44,120.86,121.21,121.83,122.57,123.42,124.37,125.42,126.55,127.75,129.0,130.29,131.6,132.91,134.19,135.43,136.6,137.34,138.36,139.25,139.76,140.4,140.85,141.04,141.14,141.14,141.86,143.71,144.34,144.54,144.54,144.54,144.33,143.3,141.51,139.06,136.05,132.56,128.71,123.16,118.83,112.99,107.32,102.05,98.51,94.53,91.91,95.85,100.43,108.86,117.02,130.51,142.67,156.67,172.61,190.55,197.0,197.0,197.0,193.65,189.98,188.89,191.51,195.21,199.87,207.41,213.95,223.63,231.5,242.6,251.26,263.06,271.96,283.68,292.23,300.44,310.65,317.59,323.79,329.11,332.11,335.69,338.06,338.9,339.11,339.11,339.11,338.64,337.48,335.56,331.22];
  function rects(node){const r=document.createRange();r.selectNodeContents(node);return Array.from(r.getClientRects()).filter(v=>v.width>0&&v.height>0)}
  function size(){
@@ -258,12 +285,13 @@ body > header.wrap .brand svg{transform:rotate(-7deg);transform-origin:center;ov
   hero.style.setProperty('--wave-left',left+'px');
   hero.style.setProperty('--wave-width',width+'px');
   hero.style.setProperty('--wave-height',availableHeight+'px');
+  exclusions=obstacles.map(r=>({x:r.left-x0-4,y:r.top-h.top-4,w:r.width+8,h:r.height+8}));
   draw();start();
  }
  function frame(now){raf=0;if(!playing||!visible||!ready||document.hidden){last=null;return}if(last!==null)t+=Math.min(50,now-last)/1000;last=now;draw();raf=requestAnimationFrame(frame)}
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=null}
  function start(){if(!raf&&playing&&visible&&ready&&!document.hidden)raf=requestAnimationFrame(frame)}
- function label(){button.textContent=playing?'Ⅱ':'▶';button.setAttribute('aria-label',playing?'Pause wave animation':'Play wave animation');button.title=button.getAttribute('aria-label')}
+ function label(){button.textContent=playing?'Ⅱ':'▶';button.setAttribute('aria-label',playing?'Pause neural animation':'Play neural animation');button.title=button.getAttribute('aria-label')}
  button.addEventListener('click',()=>{playing=!playing;label();playing?start():stop()});
  reduce.addEventListener('change',e=>{playing=!e.matches;label();playing?start():stop()});
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
