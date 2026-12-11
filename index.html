@@ -89,6 +89,25 @@ html.recognition-open{overflow:hidden}
 #diplomacy-grid article p{font-size:13px;line-height:1.6;text-align:justify;text-align-last:start;padding:0 5px 5px;overflow-wrap:break-word}
 @media(max-width:800px){#diplomacy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#diplomacy-grid article .photo{height:clamp(190px,39vw,290px)}}
 @media(max-width:480px){#diplomacy-grid{grid-template-columns:1fr;gap:12px}#diplomacy-grid article .photo{height:clamp(230px,75vw,330px)}}
+</style><style>
+/* v043: compact section rhythm; image sizes and card aspect ratios unchanged */
+body > header.wrap{padding-top:8px;padding-bottom:2px}
+#home > .hero{padding-top:4px;padding-bottom:6px;column-gap:24px}
+#home > .hero h1{margin-bottom:8px}
+#home > .hero .eyebrow{margin-bottom:6px}
+#recognition.section{padding-top:6px;padding-bottom:8px}
+#recognition .eyebrow{margin-bottom:3px}
+#recognition-grid{margin-top:6px;row-gap:8px}
+#recognition-grid .recognition-card-footer{padding-top:2px;padding-bottom:0}
+#diplomacy.section{padding-top:8px;scroll-margin-top:4px}
+#diplomacy > .eyebrow{margin-bottom:4px}
+#diplomacy > h2{margin-bottom:8px}
+#diplomacy-grid{row-gap:6px;column-gap:10px}
+#diplomacy-grid article{padding-top:4px;padding-bottom:4px}
+#diplomacy-grid article .photo{margin-bottom:3px}
+#diplomacy-grid article p{padding-bottom:0}
+#diplomacy > .mosaic-gallery{margin-top:12px}
+@media(max-width:800px){#home > .hero{column-gap:14px}}
 </style></head><body>
 <header class="wrap"><button type="button" class="brand"  aria-label="Deniz Aktan home" onclick="window.location.assign('#home')"><svg viewBox="0 0 160 64" width="112" aria-hidden="true"><path d="M8 36C-1 20 61 5 64 22S11 59 9 43C7 31 43 20 77 28M62 46 86 8 76 49M69 35 104 31M100 44 119 7 109 50M98 36 149 30" fill="none" stroke="#a8874b" stroke-width="2" stroke-linecap="round"/></svg></button><nav aria-label="Main navigation"><button type="button"  onclick="window.location.assign('#diplomacy')">Diplomacy</button><button type="button"  onclick="window.location.assign('engagements.html')">Engagements</button><button type="button" class="contact-trigger" aria-haspopup="dialog" aria-controls="contact-overlay">Contact</button></nav></header>
 <main id="home"><section class="hero wrap"><div><p class="eyebrow">International business executive</p><h1>Building global partnerships.<br><em>Creating lasting value.</em></h1><p class="lead" id="about">International trade, investment and strategic business development across Türkiye, Ukraine, the United States, Japan and Europe.</p></div><button type="button" class="bio-trigger led-story" aria-haspopup="dialog" aria-controls="bio-overlay"><span class="led-text">A career across borders.</span><span class="led-arrow" aria-hidden="true">↗</span></button><figure class="portrait"><img src="assets/da-001.png" width="1033" height="1511" alt="Deniz Aktan" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="placeholder" hidden><span>DA</span><small>Portrait to be added</small></div></figure></section>
