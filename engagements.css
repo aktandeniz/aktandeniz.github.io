@@ -60,3 +60,34 @@ body.engagements-page {
     transform: translate(-50%, -50%) rotate(-7deg);
   }
 }
+
+/* Opening alignment follows the measured homepage at a 1348px viewport. */
+.engagements-opening {
+  padding-top: 103.625px;
+}
+
+.engagements-opening > .eyebrow {
+  font-size: 11px;
+  margin: 0 0 4px;
+}
+
+.engagements-opening > h1 {
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  margin: 0 0 5px;
+}
+
+@media (max-width: 999px) {
+  .engagements-opening { padding-top: 13px; }
+}
+
+@media (max-width: 800px) {
+  .engagements-opening { padding-top: 4px; }
+  .engagements-opening > h1 { font-size: clamp(27px, 5vw, 40px); }
+}
+
+@media (max-width: 480px) {
+  .engagements-opening > .eyebrow { font-size: 9px; letter-spacing: .1em; }
+  .engagements-opening > h1 { font-size: 26px; }
+}
