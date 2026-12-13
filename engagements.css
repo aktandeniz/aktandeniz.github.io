@@ -33,3 +33,30 @@ body.engagements-page {
 @media(prefers-reduced-motion:reduce) {
   .engagements-page .back-to-top path {animation:none;stroke:#00b84a}
 }
+
+.engagements-page > header.wrap {
+  position: relative;
+}
+
+.engagements-page > header.wrap .brand {
+  width: 112px;
+  height: 42px;
+  flex: none;
+}
+
+.engagements-page > header.wrap .brand svg {
+  transform: rotate(-7deg);
+  transform-origin: center;
+  overflow: visible;
+}
+
+@media (min-width: 1000px) {
+  .engagements-page > header.wrap .brand svg {
+    position: absolute;
+    left: 88px;
+    top: 93.8125px;
+    width: 164px;
+    height: 41px;
+    transform: translate(-50%, -50%) rotate(-7deg);
+  }
+}
