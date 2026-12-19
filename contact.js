@@ -1,7 +1,14 @@
 (() => {
-  // FormSubmit public alias only. Never put an email address or an API key here.
-  const formId = '9881bfe60aba8f225d902c2339b66bcc';
-  const endpoint = 'https://formsubmit.co/ajax/' + formId;
+  const endpoint = 'https://script.google.com/macros/s/AKfycbyVPEBE9Hen2LNH8TdU2xmvhx-PLfT91m8cOwyDEaECeFQkEL4XNXtJWJa8QmQn-ucl/exec';
+  let pending;
+  function newId() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, n => n.toString(16).padStart(2,'0')).join('');
+    return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+  }
   const dialog = document.getElementById('contact-overlay');
   if (!dialog) return;
   const get = selector => dialog.querySelector(selector);
@@ -42,21 +49,24 @@
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (busy || !form.reportValidity()) return;
-    if (!/^[A-Za-z0-9_-]{12,128}$/.test(formId)) {
-      showError('Email delivery is not set up yet. Please contact me on LinkedIn.');
+    const data = new URLSearchParams(new FormData(form));
+    if (data.get('_honey')) {
+      showError('Please check autofill and try again.');
       return;
     }
-    const data = new FormData(form);
-    if (data.get('_honey')) return;
-    for (const name of ['name', 'message']) {
-      if (!String(data.get(name) || '').trim()) {
-        form.elements.namedItem(name).focus();
-        showError('Please complete all fields.');
+    for (const field of ['name','email','message']) {
+      const value = data.get(field).trim();
+      if (!value || (field === 'email' && !/^[^@\s<>;,]+@[^@\s<>;,]+\.[^@\s<>;,]+$/.test(value))) {
+        form.elements.namedItem(field).focus();
+        showError('Please check your ' + field + '.');
         return;
       }
+      data.set(field, value);
     }
-    data.set('_subject', 'Deniz Aktan | Website contact');
-    data.set('_url', location.origin + location.pathname);
+    // Reuse the same reference if the server saved the message but the response was lost.
+    const key = data.toString();
+    if (pending?.key !== key) pending = {key, id:newId()};
+    data.set('id', pending.id);
     busy = true;
     mapState();
     info.textContent = '';
@@ -66,7 +76,7 @@
     scene.className = 'scene busy';
     if (dialog.open) scene.scrollIntoView({block:'nearest'});
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), 45000);
     try {
       const [response] = await Promise.all([
         fetch(endpoint, {method:'POST', credentials:'omit', body:data, headers:{Accept:'application/json'}, signal:controller.signal}),
@@ -74,10 +84,10 @@
       ]);
       if (!response.ok) throw new Error('Submission rejected');
       const result = await response.json();
-      const accepted = result?.success === true || result?.success === 'true';
-      if (!accepted || result.errors || result.error || /activat|confirm your email|captcha/i.test(result.message || '')) {
-        throw new Error('Not confirmed');
+      if (result?.ok !== true || result.code !== 'saved' || result.id !== pending.id) {
+        throw new Error('Unconfirmed');
       }
+      pending = null;
       form.reset();
       scene.className = 'scene done';
       button.setAttribute('aria-label','Message sent successfully.');
@@ -85,7 +95,7 @@
       scene.classList.add('fade');
       await delay(1000);
     } catch (err) {
-      showError('Message could not be sent. Please try again.');
+      showError('Submission not confirmed. Please try again.');
     } finally {
       clearTimeout(timer);
       scene.className = 'scene';
