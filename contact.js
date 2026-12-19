@@ -1,63 +1,100 @@
 (() => {
+  // FormSubmit public alias only. Never put an email address or an API key here.
+  const formId = '';
+  const endpoint = 'https://formsubmit.co/ajax/' + formId;
   const dialog = document.getElementById('contact-overlay');
   if (!dialog) return;
-  let savedScroll = 0, savedX = 0, previousFocus, originalStyle, locked = false, closing = false;
-  const body = document.body, html = document.documentElement;
-  function openContact(event) {
-    if (dialog.open || locked) return;
-    previousFocus = event.currentTarget;
-    savedScroll = window.scrollY; savedX = window.scrollX;
-    const scrollbar = window.innerWidth - html.clientWidth;
-    originalStyle = body.getAttribute('style');
-    const currentPadding = parseFloat(getComputedStyle(body).paddingRight) || 0;
-    body.style.position = 'fixed';
-    body.style.top = '-' + savedScroll + 'px';
-    body.style.left = '-' + savedX + 'px';
-    body.style.width = '100%';
-    body.style.paddingRight = (currentPadding + scrollbar) + 'px';
-    html.classList.add('contact-open');
-    locked = true;
-    try { dialog.showModal(); positionContact(); } catch (error) { unlock(); throw error; }
+  const get = selector => dialog.querySelector(selector);
+  const form = get('form'), scene = get('.scene'), atlas = get('.atlas');
+  const button = get('.send'), info = get('output'), motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let trigger, busy = false;
+  function mapState() {
+    if (!dialog.open || motion.matches || busy) atlas.pauseAnimations();
+    else atlas.unpauseAnimations();
   }
-  function positionContact() {
-    if (!dialog.open || !previousFocus) return;
-    const rect = previousFocus.getBoundingClientRect();
-    const width = dialog.getBoundingClientRect().width;
-    const height = dialog.getBoundingClientRect().height;
-    const left = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
-    const top = Math.max(8, Math.min(rect.bottom + 12, window.innerHeight - height - 8));
-    dialog.style.left = left + 'px';
-    dialog.style.top = top + 'px';
-  }
-  function closeContact() {
-    if (!dialog.open || closing) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dialog.close(); return; }
-    closing = true;
-    dialog.classList.add('contact-closing');
-    window.setTimeout(() => { if (dialog.open) dialog.close(); }, 300);
-  }
-  function unlock() {
-    closing = false;
-    dialog.classList.remove('contact-closing');
-    if (!locked) return;
-    locked = false;
-    if (originalStyle === null) body.removeAttribute('style');
-    else body.setAttribute('style', originalStyle);
-    html.classList.remove('contact-open');
-    const previousBehavior = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto';
-    window.scrollTo(savedX, savedScroll);
-    if (previousFocus) previousFocus.focus({preventScroll:true});
-    html.style.scrollBehavior = previousBehavior;
-  }
-  document.querySelectorAll('.contact-trigger').forEach(button => button.addEventListener('click', openContact));
-  dialog.querySelector('.contact-close').addEventListener('click', closeContact);
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeContact();
+  mapState();
+  motion.addEventListener('change', mapState);
+  document.querySelectorAll('.contact-trigger').forEach(el => el.addEventListener('click', () => {
+    if (dialog.open) return;
+    trigger = el;
+    dialog.showModal();
+    document.documentElement.classList.add('contact-open');
+    dialog.scrollTop = 0;
+    mapState();
+  }));
+  get('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
-  dialog.addEventListener('cancel', event => { event.preventDefault(); closeContact(); });
-  window.addEventListener('resize', positionContact);
-  dialog.addEventListener('close', unlock);
+  dialog.addEventListener('close', () => {
+    document.documentElement.classList.remove('contact-open');
+    mapState();
+    trigger?.focus({preventScroll:true});
+  });
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+  function showError(message) {
+    info.textContent = message;
+    if (dialog.open) info.scrollIntoView({block:'nearest'});
+  }
+  form.addEventListener('input', () => { info.textContent = ''; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy || !form.reportValidity()) return;
+    if (!/^[A-Za-z0-9_-]{12,128}$/.test(formId)) {
+      showError('Email delivery is not set up yet. Please contact me on LinkedIn.');
+      return;
+    }
+    const data = new FormData(form);
+    if (data.get('_honey')) return;
+    for (const name of ['name', 'message']) {
+      if (!String(data.get(name) || '').trim()) {
+        form.elements.namedItem(name).focus();
+        showError('Please complete all fields.');
+        return;
+      }
+    }
+    data.set('_subject', 'Deniz Aktan | Website contact');
+    data.set('_url', location.origin + location.pathname);
+    busy = true;
+    mapState();
+    info.textContent = '';
+    button.disabled = true;
+    button.setAttribute('aria-label','Sending');
+    for (const field of form.querySelectorAll('input,textarea')) field.readOnly = true;
+    scene.className = 'scene busy';
+    if (dialog.open) scene.scrollIntoView({block:'nearest'});
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    try {
+      const [response] = await Promise.all([
+        fetch(endpoint, {method:'POST', credentials:'omit', body:data, headers:{Accept:'application/json'}, signal:controller.signal}),
+        delay(1950)
+      ]);
+      if (!response.ok) throw new Error('Submission rejected');
+      const result = await response.json();
+      const accepted = result?.success === true || result?.success === 'true';
+      if (!accepted || result.errors || result.error || /activat|confirm your email|captcha/i.test(result.message || '')) {
+        throw new Error('Not confirmed');
+      }
+      form.reset();
+      scene.className = 'scene done';
+      button.setAttribute('aria-label','Message sent successfully.');
+      await delay(5000);
+      scene.classList.add('fade');
+      await delay(1000);
+    } catch (err) {
+      showError('Message could not be sent. Please try again.');
+    } finally {
+      clearTimeout(timer);
+      scene.className = 'scene';
+      button.disabled = false;
+      button.removeAttribute('aria-label');
+      for (const field of form.querySelectorAll('input,textarea')) field.readOnly = false;
+      busy = false;
+      mapState();
+    }
+  });
+  button.disabled = false;
 })();

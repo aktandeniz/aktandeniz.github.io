@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action https://formsubmit.co; base-uri 'none'">
+<title>Deniz Aktan | FormSubmit kurulumu</title>
+<style>
+*{box-sizing:border-box}body{margin:7vh auto;padding:0 22px;max-width:660px;background:#fcfbf8;color:#242b2b;font:16px/1.55 system-ui}h1,h2{font:normal 34px Georgia}h2{font-size:23px}section{border-top:1px solid #ded9ce;margin:26px 0}small{color:#845d1d;font-weight:600}input,button{font:inherit;border-radius:3px;padding:11px 14px}input{display:block;width:100%;margin:7px 0 14px;border:1px solid #bab7ad}button{background:#242b2b;color:white;border:none;cursor:pointer}button:disabled{opacity:.45;cursor:default}output{display:block;margin:12px 0;font-weight:600;color:#735116}code{overflow-wrap:anywhere}footer{font-size:14px;color:#575d58}</style></head>
+<body>
+<small>DENİZ AKTAN　 /　 CONTACT</small><h1>FormSubmit kurulumu</h1>
+<p>Bu sayfa site ayarlarını doğrudan değiştiremez. E-posta adresini yalnızca doğrulama isteği sırasında FormSubmit’e iletir.</p>
+<output id="notice" role="status"></output>
+<section><h2>1. Alıcı adresini doğrula</h2>
+<p>Mesajları almak istediğin adresi gir. Açılan FormSubmit sayfasında istenirse doğrulamayı tamamla. Gelen kutunda veya spam klasöründe <b>Activate Form</b> bağlantısını bulup onayla.</p>
+<form id="activate" method="post" target="_blank" rel="noopener" autocomplete="off">
+<label>Alıcı e-posta adresi<input id="recipient" type="email" required autocomplete="off"></label>
+<input type="hidden" name="_subject" value="Deniz Aktan | Contact setup">
+<input type="hidden" name="_url" value="https://aktandeniz.github.io/">
+<input type="hidden" name="message" value="One-time setup for the Deniz Aktan contact form.">
+<button disabled>Doğrulama iste</button></form></section>
+<section><h2>2. Form kimliğini bağla</h2>
+<p>Doğrulama sonrasında verilen rastgele form kimliğini veya <code>https://formsubmit.co/…</code> form adresini gir. Aktivasyon bağlantısını, API anahtarını veya şifreni girme.</p>
+<form id="build" autocomplete="off"><label>Form kimliği<input required id="alias" autocomplete="off" spellcheck="false"></label>
+<button disabled>contact.js dosyasını indir</button></form>
+<output id="result" role="status"></output></section>
+<footer>İndirdiğin <b>contact.js</b> ile GitHub’daki aynı adlı dosyayı değiştir. Yayından sonra ana sayfayı yenileyip iletişim formunu dene. Kurulum tamamlanınca <b>form-kurulum.html</b> dosyasını kaldırabilirsin.</footer>
+<script>
+const get=id=>document.getElementById(id);
+const allowed=location.origin==='https://aktandeniz.github.io';
+if(allowed)document.querySelectorAll('button').forEach(b=>b.disabled=false);
+else get('notice').textContent='Kurulumu yayından sonra https://aktandeniz.github.io/form-kurulum.html adresinden aç.';
+get('activate').onsubmit=e=>{
+ if(!allowed){e.preventDefault();return}
+ const addr=get('recipient').value.trim();
+ if(!/^[^@\s/?#]+@[^@\s/?#]+$/.test(addr)){e.preventDefault();get('notice').textContent='E-posta adresini kontrol et.';return}
+ e.target.action='https://formsubmit.co/'+encodeURIComponent(addr).replace('%40','@');
+ setTimeout(()=>{get('activate').removeAttribute('action');get('recipient').value=''},100);
+};
+get('build').onsubmit=async e=>{
+ e.preventDefault();if(!allowed)return;
+ const match=get('alias').value.trim().match(/^(?:https:\/\/formsubmit\.co\/(?:ajax\/)?)?([a-zA-Z0-9_-]{12,128})\/?$/);
+ if(!match){get('result').textContent='Form kimliğini kontrol et. E-posta adresi veya aktivasyon bağlantısı burada kullanılamaz.';return}
+ try{
+ const r=await fetch('./contact.js?v=077',{cache:'no-store'});
+ const js=await r.text();
+ if(!r.ok||!js.includes("const formId = '';")||!js.includes('https://formsubmit.co/ajax/'))throw Error();
+ const file=new Blob([js.replace("const formId = '';", "const formId = '"+match[1]+"';")],{type:'application/javascript'});
+ const a=document.createElement('a');a.download='contact.js';a.href=URL.createObjectURL(file);a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ get('result').textContent='Dosya hazır. İndirilen contact.js dosyasını GitHub’a yüklediğinde bağlantı etkinleşir.';
+ }catch{get('result').textContent='Yapılandırılmamış v077 contact.js dosyası bulunamadı. Yayımlanan sürümü kontrol et.'}
+};
+</script></body></html>

@@ -126,26 +126,26 @@ html.contact-open{overflow:hidden;overscroll-behavior:none}
 @media(prefers-reduced-motion:reduce){.contact-overlay[open],.contact-overlay[open]::backdrop{animation:none}}
 
 /* v022: native keyboard-accessible social controls */
-button.contact-social{appearance:none;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;margin:0;width:100%;text-align:center}
-button.contact-social:hover{color:var(--gold)}
+:is(button,a).contact-social{appearance:none;border:0;background:transparent;color:inherit;font-family:inherit;cursor:pointer;margin:0;width:100%;text-align:center}
+:is(button,a).contact-social:hover{color:var(--gold)}
 
 /* v023: navigation controls and native social forms */
-nav button:not(.contact-trigger),button.brand{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
-nav button:not(.contact-trigger):hover{color:var(--gold)}
+nav :is(button,a):not(.contact-trigger),button.brand{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+nav :is(button,a):not(.contact-trigger):hover{color:var(--gold)}
 button.brand{display:block}
 button.button{appearance:none;border:0;font-family:inherit;line-height:inherit;cursor:pointer}
-nav button:focus-visible,button.brand:focus-visible,button.button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+nav :is(button,a):focus-visible,button.brand:focus-visible,button.button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .contact-social-form{margin:0;min-width:0}
 .contact-social-form .contact-social{display:flex;width:100%}
 footer{align-items:center}footer .footer-logo{display:block;height:22px;width:auto}
 
 /* v027: top navigation design 2 */
 nav{gap:38px;flex-wrap:wrap;row-gap:6px;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-nav button,nav button:not(.contact-trigger){position:relative;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;color:var(--muted)}
-nav button+button::before{content:"\00B7";position:absolute;left:-19px;transform:translateX(-50%);opacity:.45;pointer-events:none}
-nav button[aria-current="page"],nav button:hover,nav button:not(.contact-trigger):hover{color:var(--gold)}
-@media(max-width:800px){nav{gap:26px;font-size:11px;letter-spacing:.16em}nav button,nav button:not(.contact-trigger){letter-spacing:.16em;padding:9px 0}nav button+button::before{display:none}}
-@media(max-width:480px){nav{gap:16px;font-size:10.5px;letter-spacing:.1em}nav button,nav button:not(.contact-trigger){letter-spacing:.1em}}
+nav :is(button,a),nav :is(button,a):not(.contact-trigger){position:relative;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;color:var(--muted)}
+nav :is(button,a)+:is(button,a)::before{content:"\00B7";position:absolute;left:-19px;transform:translateX(-50%);opacity:.45;pointer-events:none}
+nav :is(button,a)[aria-current="page"],nav :is(button,a):hover,nav :is(button,a):not(.contact-trigger):hover{color:var(--gold)}
+@media(max-width:800px){nav{gap:26px;font-size:11px;letter-spacing:.16em}nav :is(button,a),nav :is(button,a):not(.contact-trigger){letter-spacing:.16em;padding:9px 0}nav :is(button,a)+:is(button,a)::before{display:none}}
+@media(max-width:480px){nav{gap:16px;font-size:10.5px;letter-spacing:.1em}nav :is(button,a),nav :is(button,a):not(.contact-trigger){letter-spacing:.1em}}
 @media(max-width:800px){footer{align-items:flex-start}}
 
 /* v034: compact footer on both pages; original logos and copyright preserved. */
@@ -181,10 +181,14 @@ body.engagements-page > header.wrap nav {
   --menu-gold-hover: #ffe29d;
 }
 
-body > header.wrap nav button {
+body > header.wrap nav :is(button,a) {
   color: var(--menu-gold);
 }
 
-body > header.wrap nav button:is(:hover, :focus-visible) {
+body > header.wrap nav :is(button,a):is(:hover, :focus-visible) {
   color: var(--menu-gold-hover);
 }
+
+/* Match the social form grid items and the navigation button alignment. */
+a.contact-social{min-width:0}
+nav a{display:flex;align-items:center;justify-content:center;text-align:center}
