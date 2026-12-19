@@ -143,3 +143,44 @@
 #contact-overlay input,#contact-overlay textarea{user-select:text;-webkit-user-select:text}
 html.contact-open{scrollbar-gutter:stable}
 @media(max-width:800px){#contact-overlay .s3 .top h2{font-size:28px}}
+
+/* 080 - Contact Classic */
+#contact-overlay{width:min(419px,96vw);max-height:calc(100dvh - 16px);box-sizing:border-box}
+#contact-overlay .s3{width:100%!important;aspect-ratio:1;display:grid!important;grid-template-columns:100%;grid-template-rows:46.3% 53.7%;box-shadow:none;overflow:visible}
+#contact-overlay .s3 aside{padding:0 24px;display:block}
+#contact-overlay .s3 .top{height:58px;padding:0px 32px 0 0}
+#contact-overlay .s3 .top h2{font-size:30px}
+#contact-overlay .s3 a{font-size:13px;gap:7px}
+#contact-overlay .s3 .close{top:11px;right:10px;font-size:23px;line-height:1;padding:0}
+#contact-overlay .s3 .places{height:calc(100% - 58px);margin:0;align-content:center;gap:9px}
+#contact-overlay .s3 .loc{font-size:13px;gap:7px;white-space:nowrap}
+#contact-overlay .s3 .scene{width:50%;height:min(110px,100%)}
+#contact-overlay .s3 form{padding:0 24px 24px;display:block}
+#contact-overlay .s3 .fields{height:100%;gap:12px;display:grid;grid-template-rows:44px minmax(0,1fr) 44px}
+#contact-overlay .s3 .split{gap:12px;grid-template-columns:1fr 1fr}
+#contact-overlay .s3 :is(input,textarea,.send){height:100%;min-height:0;padding:10px 12px;font-size:14px;resize:none;box-sizing:border-box}
+#contact-overlay .s3 .send{width:100%;border-radius:2px}
+
+#contact-overlay .s3 :is(form,aside){min-height:0}
+#contact-overlay .s3 output{padding-top:4px;line-height:16px;font-size:12px}
+#contact-overlay .s3 .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:436px){
+ #contact-overlay .s3 :is(aside,form){padding-inline:16px}
+ #contact-overlay .s3 .scene{width:calc(100% - 171px)}
+ #contact-overlay .s3 .loc{font-size:12px;gap:4px}
+ #contact-overlay .s3 .places{gap:5px}
+ #contact-overlay .s3 :is(.fields,.split){gap:8px}
+ #contact-overlay .s3 .top{height:48px}
+ #contact-overlay .s3 .close{top:6px}
+ #contact-overlay .s3 .places{height:calc(100% - 48px)}
+ #contact-overlay .s3 :is(input,textarea){font-size:16px;padding:8px}
+ #contact-overlay .s3 .fields{grid-template-rows:40px minmax(0,1fr) 40px}
+ #contact-overlay .s3 .send{padding:6px}
+ #contact-overlay .s3 output{font-size:11px}
+}
+@media(max-width:350px){
+ #contact-overlay .s3 .scene{width:calc(100% - 156px)}
+ #contact-overlay .s3 .loc{font-size:11px}
+ #contact-overlay .s3 .places{gap:2px}
+ #contact-overlay .s3 :is(aside,form){padding-inline:12px}
+}
