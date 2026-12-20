@@ -14,6 +14,17 @@
   const get = selector => dialog.querySelector(selector);
   const form = get('form'), scene = get('.scene'), atlas = get('.atlas');
   const button = get('.send'), info = get('output'), motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const linkedin = get('.linkedin');
+  if (linkedin) {
+    const openProfile = () => window.open('https://www.linkedin.com/in/denizaktan', '_blank', 'noopener,noreferrer');
+    linkedin.addEventListener('click', openProfile);
+    linkedin.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.repeat) {
+        event.preventDefault();
+        openProfile();
+      }
+    });
+  }
   let trigger, busy = false;
   function mapState() {
     if (!dialog.open || motion.matches || busy) atlas.pauseAnimations();

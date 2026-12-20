@@ -159,7 +159,12 @@ html.contact-open{scrollbar-gutter:stable}
 #contact-overlay .s3 .fields{height:100%;gap:12px;display:grid;grid-template-rows:44px minmax(0,1fr) 44px}
 #contact-overlay .s3 .split{gap:12px;grid-template-columns:1fr 1fr}
 #contact-overlay .s3 :is(input,textarea,.send){height:100%;min-height:0;padding:10px 12px;font-size:14px;resize:none;box-sizing:border-box}
-#contact-overlay .s3 .send{width:100%;border-radius:2px}
+#contact-overlay .s3 .send{
+ width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+ background:#f4efe4;color:#242b2b;border-radius:24px
+}
+#contact-overlay .s3 .send svg{width:19px;height:19px;margin:0;flex:none}
+#contact-overlay .s3 .send:disabled{color:#51544f}
 
 #contact-overlay .s3 :is(form,aside){min-height:0}
 #contact-overlay .s3 output{padding-top:4px;line-height:16px;font-size:12px}
