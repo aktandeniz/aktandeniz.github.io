@@ -1,0 +1,36 @@
+/* The original header, signature and navigation keep their own dimensions. */
+.seasonal-badge {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  color: #916b31;
+  --title: #293e38;
+  --ornament: #aa803d;
+  left: 132px;
+  top: 21px;
+  width: min(145px, 100% - 132px);
+  transform: translateY(-50%);
+}
+.engagements-page .seasonal-badge {
+  color: #edc87e;
+  --title: #fff1d5;
+  --ornament: #e4bb70;
+}
+@media (min-width:801px) {
+  header.signature-centered .seasonal-badge {
+    left: var(--signature-x);
+    top: max(2px, var(--signature-y) - 84px);
+    width: min(170px, (var(--signature-y) - 36px) * 3.4);
+    transform: translateX(-50%);
+  }
+}
+@media (min-width:1000px) {
+  header.signature-centered .seasonal-badge { left:88px }
+  .engagements-page .seasonal-badge {
+    left: 88px;
+    top: 10px;
+    width: 170px;
+    transform: translateX(-50%);
+  }
+}
